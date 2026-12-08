@@ -172,6 +172,17 @@ export interface PrismaClient<in LogOpts extends Prisma.LogLevel = never, in out
     get reset_token(): Prisma.Reset_tokenDelegate<ExtArgs, {
         omit: OmitOpts;
     }>;
+    /**
+     * `prisma.websocket`: Exposes CRUD operations for the **Websocket** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more Websockets
+      * const websockets = await prisma.websocket.findMany()
+      * ```
+      */
+    get websocket(): Prisma.WebsocketDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
 }
 export declare function getPrismaClientClass(): PrismaClientConstructor;
 //# sourceMappingURL=class.d.ts.map

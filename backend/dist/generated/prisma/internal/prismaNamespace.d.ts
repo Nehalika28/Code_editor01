@@ -249,6 +249,7 @@ export declare const ModelName: {
     readonly RefreshToken: 'RefreshToken';
     readonly OTP: 'OTP';
     readonly Reset_token: 'Reset_token';
+    readonly Websocket: 'Websocket';
 };
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
 export interface TypeMapCb<GlobalOmitOptions = {}> extends runtime.Types.Utils.Fn<{
@@ -261,7 +262,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         omit: GlobalOmitOptions;
     };
     meta: {
-        modelProps: "user" | "googleAccount" | "refreshToken" | "oTP" | "reset_token";
+        modelProps: "user" | "googleAccount" | "refreshToken" | "oTP" | "reset_token" | "websocket";
         txIsolationLevel: TransactionIsolationLevel;
     };
     model: {
@@ -635,6 +636,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
                 };
             };
         };
+        Websocket: {
+            payload: Prisma.$WebsocketPayload<ExtArgs>;
+            fields: Prisma.WebsocketFieldRefs;
+            operations: {
+                findUnique: {
+                    args: Prisma.WebsocketFindUniqueArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$WebsocketPayload> | null;
+                };
+                findUniqueOrThrow: {
+                    args: Prisma.WebsocketFindUniqueOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$WebsocketPayload>;
+                };
+                findFirst: {
+                    args: Prisma.WebsocketFindFirstArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$WebsocketPayload> | null;
+                };
+                findFirstOrThrow: {
+                    args: Prisma.WebsocketFindFirstOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$WebsocketPayload>;
+                };
+                findMany: {
+                    args: Prisma.WebsocketFindManyArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$WebsocketPayload>[];
+                };
+                create: {
+                    args: Prisma.WebsocketCreateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$WebsocketPayload>;
+                };
+                createMany: {
+                    args: Prisma.WebsocketCreateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                createManyAndReturn: {
+                    args: Prisma.WebsocketCreateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$WebsocketPayload>[];
+                };
+                delete: {
+                    args: Prisma.WebsocketDeleteArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$WebsocketPayload>;
+                };
+                update: {
+                    args: Prisma.WebsocketUpdateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$WebsocketPayload>;
+                };
+                deleteMany: {
+                    args: Prisma.WebsocketDeleteManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateMany: {
+                    args: Prisma.WebsocketUpdateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateManyAndReturn: {
+                    args: Prisma.WebsocketUpdateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$WebsocketPayload>[];
+                };
+                upsert: {
+                    args: Prisma.WebsocketUpsertArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$WebsocketPayload>;
+                };
+                aggregate: {
+                    args: Prisma.WebsocketAggregateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.AggregateWebsocket>;
+                };
+                groupBy: {
+                    args: Prisma.WebsocketGroupByArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.WebsocketGroupByOutputType>[];
+                };
+                count: {
+                    args: Prisma.WebsocketCountArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.WebsocketCountAggregateOutputType> | number;
+                };
+            };
+        };
     };
 } & {
     other: {
@@ -710,6 +785,13 @@ export declare const Reset_tokenScalarFieldEnum: {
     readonly createdAt: 'createdAt';
 };
 export type Reset_tokenScalarFieldEnum = (typeof Reset_tokenScalarFieldEnum)[keyof typeof Reset_tokenScalarFieldEnum];
+export declare const WebsocketScalarFieldEnum: {
+    readonly id: 'id';
+    readonly userId: 'userId';
+    readonly username: 'username';
+    readonly roomid: 'roomid';
+};
+export type WebsocketScalarFieldEnum = (typeof WebsocketScalarFieldEnum)[keyof typeof WebsocketScalarFieldEnum];
 export declare const SortOrder: {
     readonly asc: 'asc';
     readonly desc: 'desc';
@@ -912,6 +994,7 @@ export type GlobalOmitConfig = {
     refreshToken?: Prisma.RefreshTokenOmit;
     oTP?: Prisma.OTPOmit;
     reset_token?: Prisma.Reset_tokenOmit;
+    websocket?: Prisma.WebsocketOmit;
 };
 export type LogLevel = 'info' | 'query' | 'warn' | 'error';
 export type LogDefinition = {

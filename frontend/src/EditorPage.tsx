@@ -5,6 +5,7 @@ import "./App.css";
 import "./EditorPage.css";
 import { useState, useEffect } from "react";
 import { useSocket } from './SocketContext';
+import Editor from "./Editor";
 export default function EditorPage() {
     const { roomid } = useParams();
     const location = useLocation();
@@ -84,7 +85,7 @@ const copy_roomid = async () => {
                 </div>
 
                 <div className="right_side">
-                    <p>Hi</p>
+                     <Editor/>
                 </div>
             </div>
         </div>

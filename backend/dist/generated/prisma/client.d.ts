@@ -46,4 +46,9 @@ export type OTP = Prisma.OTPModel;
  *
  */
 export type Reset_token = Prisma.Reset_tokenModel;
+/**
+ * Model Websocket
+ *
+ */
+export type Websocket = Prisma.WebsocketModel;
 //# sourceMappingURL=client.d.ts.map

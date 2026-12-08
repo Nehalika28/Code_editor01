@@ -1,137 +1,253 @@
+import "dotenv/config";
 import { WebSocketServer, WebSocket } from "ws";
+import jwt from "jsonwebtoken";
+import { prisma } from "./db.js";
+// WebSocket server
 const wss = new WebSocketServer({ port: 8080 });
+// Store currently connected sockets
 let AllSockets = [];
-function broadcastUsers(roomid) {
-    const users = [];
-    for (let i = 0; i < AllSockets.length; i++) {
-        if (AllSockets[i]?.roomid === roomid) {
-            users.push(AllSockets[i].username);
-        }
+// Store authenticated users against their sockets
+const authenticatedSockets = new WeakMap();
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+    throw new Error("JWT_SECRET is missing");
+}
+// Send response to a socket
+function sendMessage(socket, data) {
+    if (socket.readyState === WebSocket.OPEN) {
+        socket.send(JSON.stringify(data));
     }
-    for (let i = 0; i < AllSockets.length; i++) {
-        if (AllSockets[i]?.roomid === roomid &&
-            AllSockets[i]?.socket.readyState === WebSocket.OPEN) {
-            AllSockets[i].socket.send(JSON.stringify({
+}
+// Broadcast all connected users in a room
+function broadcastUsers(roomid) {
+    const users = [...new Set(AllSockets
+            .filter(user => user.roomid === roomid)
+            .map(user => user.username))];
+    for (const user of AllSockets) {
+        if (user.roomid === roomid &&
+            user.socket.readyState === WebSocket.OPEN) {
+            sendMessage(user.socket, {
                 type: "room-users",
                 users: users
-            }));
+            });
         }
     }
 }
+// Remove database membership only when no other
+// connection for this user remains in that room.
+async function removeMembership(userId, roomid) {
+    const anotherConnectionExists = AllSockets.some(user => user.userId === userId && user.roomid === roomid);
+    if (!anotherConnectionExists) {
+        await prisma.websocket.deleteMany({
+            where: {
+                userId: userId,
+                roomid: roomid
+            }
+        });
+    }
+}
+// Handle new connection
 wss.on("connection", (socket) => {
     console.log("New client connected");
-    socket.on("message", (data) => {
+    // Handle incoming messages
+    socket.on("message", async (data) => {
         try {
             const message = JSON.parse(data.toString());
+            // --------------------------------
+            // 1. AUTHENTICATION
+            // --------------------------------
+            if (message.type === "auth") {
+                if (authenticatedSockets.has(socket)) {
+                    sendMessage(socket, {
+                        type: "auth-error",
+                        message: "Already authenticated"
+                    });
+                    return;
+                }
+                if (typeof message.token !== "string" ||
+                    !message.token.trim()) {
+                    sendMessage(socket, {
+                        type: "auth-error",
+                        message: "Authentication token required"
+                    });
+                    return;
+                }
+                try {
+                    const decoded = jwt.verify(message.token, JWT_SECRET);
+                    const userId = decoded.userId;
+                    if (typeof userId !== "number" ||
+                        !Number.isInteger(userId)) {
+                        throw new Error("Invalid user ID in token");
+                    }
+                    // Fetch actual user from database
+                    const user = await prisma.user.findUnique({
+                        where: {
+                            id: userId
+                        },
+                        select: {
+                            id: true,
+                            username: true
+                        }
+                    });
+                    if (!user) {
+                        throw new Error("User not found");
+                    }
+                    // Save authenticated user against socket
+                    authenticatedSockets.set(socket, {
+                        userId: user.id,
+                        username: user.username
+                    });
+                    sendMessage(socket, {
+                        type: "auth-success",
+                        username: user.username
+                    });
+                    console.log(`${user.username} authenticated`);
+                }
+                catch (error) {
+                    sendMessage(socket, {
+                        type: "auth-error",
+                        message: "Invalid or expired token"
+                    });
+                }
+                return;
+            }
+            // All other messages require authentication
+            const authenticatedUser = authenticatedSockets.get(socket);
+            if (!authenticatedUser) {
+                sendMessage(socket, {
+                    type: "error",
+                    message: "Please authenticate first"
+                });
+                return;
+            }
+            // --------------------------------
+            // 2. JOIN ROOM
+            // --------------------------------
             if (message.type === "join") {
-                const { roomid, username } = message;
+                const { roomid } = message;
                 if (typeof roomid !== "string" ||
-                    typeof username !== "string" ||
-                    !roomid.trim() ||
-                    !username.trim()) {
-                    socket.send(JSON.stringify({
+                    !roomid.trim()) {
+                    sendMessage(socket, {
                         type: "join-error",
-                        message: "Room ID and username required"
-                    }));
+                        message: "Room ID is required"
+                    });
                     return;
                 }
                 const cleanRoomid = roomid.trim();
-                const cleanUsername = username.trim();
-                let previousRoomid = null;
-                for (let i = 0; i < AllSockets.length; i++) {
-                    if (AllSockets[i]?.socket === socket) {
-                        previousRoomid = AllSockets[i].roomid;
-                        break;
+                const { userId, username } = authenticatedUser;
+                // Find previous room of this socket
+                const previousUser = AllSockets.find(user => user.socket === socket);
+                const previousRoomid = previousUser?.roomid ?? null;
+                // Save membership in PostgreSQL
+                await prisma.websocket.upsert({
+                    where: {
+                        userId_roomid: {
+                            userId: userId,
+                            roomid: cleanRoomid
+                        }
+                    },
+                    update: {
+                        username: username
+                    },
+                    create: {
+                        userId: userId,
+                        username: username,
+                        roomid: cleanRoomid
                     }
-                }
-                for (let i = 0; i < AllSockets.length; i++) {
-                    if (AllSockets[i]?.socket === socket) {
-                        AllSockets.splice(i, 1);
-                        break;
-                    }
-                }
+                });
+                // Remove previous socket entry
+                AllSockets = AllSockets.filter(user => user.socket !== socket);
+                // Add user to new room
                 AllSockets.push({
                     socket,
-                    roomid: cleanRoomid,
-                    username: cleanUsername
+                    userId,
+                    username,
+                    roomid: cleanRoomid
                 });
-                socket.send(JSON.stringify({
+                sendMessage(socket, {
                     type: "join-success",
                     roomid: cleanRoomid,
-                    username: cleanUsername
-                }));
-                console.log(`${cleanUsername} joined room ${cleanRoomid}`);
-                if (previousRoomid !== null && previousRoomid !== cleanRoomid) {
+                    username: username
+                });
+                console.log(`${username} joined room ${cleanRoomid}`);
+                // Remove old database membership if necessary
+                if (previousRoomid !== null &&
+                    previousRoomid !== cleanRoomid) {
+                    await removeMembership(userId, previousRoomid);
                     broadcastUsers(previousRoomid);
                 }
+                // Update users in new room
                 broadcastUsers(cleanRoomid);
             }
+            // --------------------------------
+            // 3. GET USERS
+            // --------------------------------
             else if (message.type === "get-users") {
                 const roomid = message.roomid;
-                if (typeof roomid !== "string" || !roomid.trim()) {
-                    socket.send(JSON.stringify({
+                if (typeof roomid !== "string" ||
+                    !roomid.trim()) {
+                    sendMessage(socket, {
                         type: "error",
                         message: "Invalid room ID"
-                    }));
+                    });
                     return;
                 }
                 const cleanRoomid = roomid.trim();
-                let isMember = false;
-                for (let i = 0; i < AllSockets.length; i++) {
-                    if (AllSockets[i]?.socket === socket &&
-                        AllSockets[i]?.roomid === cleanRoomid) {
-                        isMember = true;
-                        break;
-                    }
-                }
+                // Check whether socket belongs to this room
+                const isMember = AllSockets.some(user => user.socket === socket &&
+                    user.roomid === cleanRoomid);
                 if (!isMember) {
-                    socket.send(JSON.stringify({
+                    sendMessage(socket, {
                         type: "error",
                         message: "Join the room first"
-                    }));
+                    });
                     return;
                 }
-                const users = [];
-                for (let i = 0; i < AllSockets.length; i++) {
-                    if (AllSockets[i]?.roomid === cleanRoomid) {
-                        users.push(AllSockets[i].username);
-                    }
-                }
-                console.log("Users found:", users);
-                socket.send(JSON.stringify({
+                const users = [...new Set(AllSockets
+                        .filter(user => user.roomid === cleanRoomid)
+                        .map(user => user.username))];
+                sendMessage(socket, {
                     type: "room-users",
                     users: users
-                }));
+                });
+                console.log("Users found:", users);
             }
         }
         catch (error) {
-            socket.send(JSON.stringify({
+            console.error("WebSocket message error:", error);
+            sendMessage(socket, {
                 type: "error",
-                message: "Invalid JSON"
-            }));
+                message: "Something went wrong"
+            });
         }
     });
-    socket.on("close", () => {
-        let disconnectedRoomid = null;
-        for (let i = 0; i < AllSockets.length; i++) {
-            if (AllSockets[i]?.socket === socket) {
-                disconnectedRoomid = AllSockets[i].roomid;
-                break;
+    // --------------------------------
+    // 4. DISCONNECT
+    // --------------------------------
+    socket.on("close", async () => {
+        const disconnectedUser = AllSockets.find(user => user.socket === socket);
+        // Remove socket from memory
+        AllSockets = AllSockets.filter(user => user.socket !== socket);
+        authenticatedSockets.delete(socket);
+        if (disconnectedUser) {
+            const { userId, username, roomid } = disconnectedUser;
+            console.log(`${username} disconnected`);
+            try {
+                // Delete DB membership if no other
+                // connection for this user is in this room
+                await removeMembership(userId, roomid);
             }
-        }
-        for (let i = 0; i < AllSockets.length; i++) {
-            if (AllSockets[i]?.socket === socket) {
-                AllSockets.splice(i, 1);
-                break;
+            catch (error) {
+                console.error("Database disconnect error:", error);
             }
-        }
-        if (disconnectedRoomid !== null) {
-            broadcastUsers(disconnectedRoomid);
+            // Update remaining room members
+            broadcastUsers(roomid);
         }
     });
     socket.on("error", (error) => {
         console.log("WebSocket error:", error.message);
     });
 });
+// Start server
 console.log("WebSocket server running on port 8080");
 //# sourceMappingURL=server.js.map

@@ -14,7 +14,11 @@ import nodemailer from "nodemailer";
 app.use(express.json());
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-const ACCESS_TOKEN = "RANDOM";
+const ACCESS_TOKEN = process.env.JWT_SECRET!;
+
+if (!process.env.JWT_SECRET) {
+    throw new Error("JWT_SECRET is missing from .env");
+}
 const REFRESH_TOKEN = "RANDOM";
 const RESET_TOKEN = "RANDOM";
 import cors from "cors";
@@ -227,9 +231,14 @@ app.post("/verify", async (req, res) => {
             }
         });
 
-        const accesstoken = jwt.sign({
-            email,
-        }, ACCESS_TOKEN, { expiresIn: "15m" });
+const accesstoken = jwt.sign(
+    {
+        userId: user.id,
+        email: user.email
+    },
+    ACCESS_TOKEN,
+    { expiresIn: "15m" }
+);
 
         const refreshtoken = jwt.sign({
             email,
@@ -543,11 +552,14 @@ app.post("/auth/google", async (req, res) => {
         }
 
         // Step 8: Generate Access Token
-        const accesstoken = jwt.sign(
-            { email: user.email },
-            ACCESS_TOKEN,
-            { expiresIn: "15m" }
-        );
+      const accesstoken = jwt.sign(
+    {
+        userId: user.id,
+        email: user.email
+    },
+    ACCESS_TOKEN,
+    { expiresIn: "15m" }
+);
 
         // Step 9: Generate Refresh Token
         const refreshtoken = jwt.sign(

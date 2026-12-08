@@ -180,6 +180,7 @@ export type UserWhereInput = {
     opt?: Prisma.XOR<Prisma.OTPNullableScalarRelationFilter, Prisma.OTPWhereInput> | null;
     reset_token?: Prisma.XOR<Prisma.Reset_tokenNullableScalarRelationFilter, Prisma.Reset_tokenWhereInput> | null;
     googleAccount?: Prisma.XOR<Prisma.GoogleAccountNullableScalarRelationFilter, Prisma.GoogleAccountWhereInput> | null;
+    webscoket?: Prisma.WebsocketListRelationFilter;
 };
 export type UserOrderByWithRelationInput = {
     id?: Prisma.SortOrder;
@@ -192,6 +193,7 @@ export type UserOrderByWithRelationInput = {
     opt?: Prisma.OTPOrderByWithRelationInput;
     reset_token?: Prisma.Reset_tokenOrderByWithRelationInput;
     googleAccount?: Prisma.GoogleAccountOrderByWithRelationInput;
+    webscoket?: Prisma.WebsocketOrderByRelationAggregateInput;
 };
 export type UserWhereUniqueInput = Prisma.AtLeast<{
     id?: number;
@@ -207,6 +209,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
     opt?: Prisma.XOR<Prisma.OTPNullableScalarRelationFilter, Prisma.OTPWhereInput> | null;
     reset_token?: Prisma.XOR<Prisma.Reset_tokenNullableScalarRelationFilter, Prisma.Reset_tokenWhereInput> | null;
     googleAccount?: Prisma.XOR<Prisma.GoogleAccountNullableScalarRelationFilter, Prisma.GoogleAccountWhereInput> | null;
+    webscoket?: Prisma.WebsocketListRelationFilter;
 }, "id" | "email">;
 export type UserOrderByWithAggregationInput = {
     id?: Prisma.SortOrder;
@@ -242,6 +245,7 @@ export type UserCreateInput = {
     opt?: Prisma.OTPCreateNestedOneWithoutUserInput;
     reset_token?: Prisma.Reset_tokenCreateNestedOneWithoutUserInput;
     googleAccount?: Prisma.GoogleAccountCreateNestedOneWithoutUserInput;
+    webscoket?: Prisma.WebsocketCreateNestedManyWithoutUserInput;
 };
 export type UserUncheckedCreateInput = {
     id?: number;
@@ -254,6 +258,7 @@ export type UserUncheckedCreateInput = {
     opt?: Prisma.OTPUncheckedCreateNestedOneWithoutUserInput;
     reset_token?: Prisma.Reset_tokenUncheckedCreateNestedOneWithoutUserInput;
     googleAccount?: Prisma.GoogleAccountUncheckedCreateNestedOneWithoutUserInput;
+    webscoket?: Prisma.WebsocketUncheckedCreateNestedManyWithoutUserInput;
 };
 export type UserUpdateInput = {
     email?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -265,6 +270,7 @@ export type UserUpdateInput = {
     opt?: Prisma.OTPUpdateOneWithoutUserNestedInput;
     reset_token?: Prisma.Reset_tokenUpdateOneWithoutUserNestedInput;
     googleAccount?: Prisma.GoogleAccountUpdateOneWithoutUserNestedInput;
+    webscoket?: Prisma.WebsocketUpdateManyWithoutUserNestedInput;
 };
 export type UserUncheckedUpdateInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
@@ -277,6 +283,7 @@ export type UserUncheckedUpdateInput = {
     opt?: Prisma.OTPUncheckedUpdateOneWithoutUserNestedInput;
     reset_token?: Prisma.Reset_tokenUncheckedUpdateOneWithoutUserNestedInput;
     googleAccount?: Prisma.GoogleAccountUncheckedUpdateOneWithoutUserNestedInput;
+    webscoket?: Prisma.WebsocketUncheckedUpdateManyWithoutUserNestedInput;
 };
 export type UserCreateManyInput = {
     id?: number;
@@ -399,6 +406,18 @@ export type UserUpdateOneRequiredWithoutReset_tokenNestedInput = {
     connect?: Prisma.UserWhereUniqueInput;
     update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReset_tokenInput, Prisma.UserUpdateWithoutReset_tokenInput>, Prisma.UserUncheckedUpdateWithoutReset_tokenInput>;
 };
+export type UserCreateNestedOneWithoutWebscoketInput = {
+    create?: Prisma.XOR<Prisma.UserCreateWithoutWebscoketInput, Prisma.UserUncheckedCreateWithoutWebscoketInput>;
+    connectOrCreate?: Prisma.UserCreateOrConnectWithoutWebscoketInput;
+    connect?: Prisma.UserWhereUniqueInput;
+};
+export type UserUpdateOneRequiredWithoutWebscoketNestedInput = {
+    create?: Prisma.XOR<Prisma.UserCreateWithoutWebscoketInput, Prisma.UserUncheckedCreateWithoutWebscoketInput>;
+    connectOrCreate?: Prisma.UserCreateOrConnectWithoutWebscoketInput;
+    upsert?: Prisma.UserUpsertWithoutWebscoketInput;
+    connect?: Prisma.UserWhereUniqueInput;
+    update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWebscoketInput, Prisma.UserUpdateWithoutWebscoketInput>, Prisma.UserUncheckedUpdateWithoutWebscoketInput>;
+};
 export type UserCreateWithoutGoogleAccountInput = {
     email: string;
     username: string;
@@ -408,6 +427,7 @@ export type UserCreateWithoutGoogleAccountInput = {
     refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput;
     opt?: Prisma.OTPCreateNestedOneWithoutUserInput;
     reset_token?: Prisma.Reset_tokenCreateNestedOneWithoutUserInput;
+    webscoket?: Prisma.WebsocketCreateNestedManyWithoutUserInput;
 };
 export type UserUncheckedCreateWithoutGoogleAccountInput = {
     id?: number;
@@ -419,6 +439,7 @@ export type UserUncheckedCreateWithoutGoogleAccountInput = {
     refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput;
     opt?: Prisma.OTPUncheckedCreateNestedOneWithoutUserInput;
     reset_token?: Prisma.Reset_tokenUncheckedCreateNestedOneWithoutUserInput;
+    webscoket?: Prisma.WebsocketUncheckedCreateNestedManyWithoutUserInput;
 };
 export type UserCreateOrConnectWithoutGoogleAccountInput = {
     where: Prisma.UserWhereUniqueInput;
@@ -442,6 +463,7 @@ export type UserUpdateWithoutGoogleAccountInput = {
     refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput;
     opt?: Prisma.OTPUpdateOneWithoutUserNestedInput;
     reset_token?: Prisma.Reset_tokenUpdateOneWithoutUserNestedInput;
+    webscoket?: Prisma.WebsocketUpdateManyWithoutUserNestedInput;
 };
 export type UserUncheckedUpdateWithoutGoogleAccountInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
@@ -453,6 +475,7 @@ export type UserUncheckedUpdateWithoutGoogleAccountInput = {
     refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
     opt?: Prisma.OTPUncheckedUpdateOneWithoutUserNestedInput;
     reset_token?: Prisma.Reset_tokenUncheckedUpdateOneWithoutUserNestedInput;
+    webscoket?: Prisma.WebsocketUncheckedUpdateManyWithoutUserNestedInput;
 };
 export type UserCreateWithoutRefreshTokensInput = {
     email: string;
@@ -463,6 +486,7 @@ export type UserCreateWithoutRefreshTokensInput = {
     opt?: Prisma.OTPCreateNestedOneWithoutUserInput;
     reset_token?: Prisma.Reset_tokenCreateNestedOneWithoutUserInput;
     googleAccount?: Prisma.GoogleAccountCreateNestedOneWithoutUserInput;
+    webscoket?: Prisma.WebsocketCreateNestedManyWithoutUserInput;
 };
 export type UserUncheckedCreateWithoutRefreshTokensInput = {
     id?: number;
@@ -474,6 +498,7 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
     opt?: Prisma.OTPUncheckedCreateNestedOneWithoutUserInput;
     reset_token?: Prisma.Reset_tokenUncheckedCreateNestedOneWithoutUserInput;
     googleAccount?: Prisma.GoogleAccountUncheckedCreateNestedOneWithoutUserInput;
+    webscoket?: Prisma.WebsocketUncheckedCreateNestedManyWithoutUserInput;
 };
 export type UserCreateOrConnectWithoutRefreshTokensInput = {
     where: Prisma.UserWhereUniqueInput;
@@ -497,6 +522,7 @@ export type UserUpdateWithoutRefreshTokensInput = {
     opt?: Prisma.OTPUpdateOneWithoutUserNestedInput;
     reset_token?: Prisma.Reset_tokenUpdateOneWithoutUserNestedInput;
     googleAccount?: Prisma.GoogleAccountUpdateOneWithoutUserNestedInput;
+    webscoket?: Prisma.WebsocketUpdateManyWithoutUserNestedInput;
 };
 export type UserUncheckedUpdateWithoutRefreshTokensInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
@@ -508,6 +534,7 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
     opt?: Prisma.OTPUncheckedUpdateOneWithoutUserNestedInput;
     reset_token?: Prisma.Reset_tokenUncheckedUpdateOneWithoutUserNestedInput;
     googleAccount?: Prisma.GoogleAccountUncheckedUpdateOneWithoutUserNestedInput;
+    webscoket?: Prisma.WebsocketUncheckedUpdateManyWithoutUserNestedInput;
 };
 export type UserCreateWithoutOptInput = {
     email: string;
@@ -518,6 +545,7 @@ export type UserCreateWithoutOptInput = {
     refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput;
     reset_token?: Prisma.Reset_tokenCreateNestedOneWithoutUserInput;
     googleAccount?: Prisma.GoogleAccountCreateNestedOneWithoutUserInput;
+    webscoket?: Prisma.WebsocketCreateNestedManyWithoutUserInput;
 };
 export type UserUncheckedCreateWithoutOptInput = {
     id?: number;
@@ -529,6 +557,7 @@ export type UserUncheckedCreateWithoutOptInput = {
     refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput;
     reset_token?: Prisma.Reset_tokenUncheckedCreateNestedOneWithoutUserInput;
     googleAccount?: Prisma.GoogleAccountUncheckedCreateNestedOneWithoutUserInput;
+    webscoket?: Prisma.WebsocketUncheckedCreateNestedManyWithoutUserInput;
 };
 export type UserCreateOrConnectWithoutOptInput = {
     where: Prisma.UserWhereUniqueInput;
@@ -552,6 +581,7 @@ export type UserUpdateWithoutOptInput = {
     refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput;
     reset_token?: Prisma.Reset_tokenUpdateOneWithoutUserNestedInput;
     googleAccount?: Prisma.GoogleAccountUpdateOneWithoutUserNestedInput;
+    webscoket?: Prisma.WebsocketUpdateManyWithoutUserNestedInput;
 };
 export type UserUncheckedUpdateWithoutOptInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
@@ -563,6 +593,7 @@ export type UserUncheckedUpdateWithoutOptInput = {
     refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
     reset_token?: Prisma.Reset_tokenUncheckedUpdateOneWithoutUserNestedInput;
     googleAccount?: Prisma.GoogleAccountUncheckedUpdateOneWithoutUserNestedInput;
+    webscoket?: Prisma.WebsocketUncheckedUpdateManyWithoutUserNestedInput;
 };
 export type UserCreateWithoutReset_tokenInput = {
     email: string;
@@ -573,6 +604,7 @@ export type UserCreateWithoutReset_tokenInput = {
     refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput;
     opt?: Prisma.OTPCreateNestedOneWithoutUserInput;
     googleAccount?: Prisma.GoogleAccountCreateNestedOneWithoutUserInput;
+    webscoket?: Prisma.WebsocketCreateNestedManyWithoutUserInput;
 };
 export type UserUncheckedCreateWithoutReset_tokenInput = {
     id?: number;
@@ -584,6 +616,7 @@ export type UserUncheckedCreateWithoutReset_tokenInput = {
     refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput;
     opt?: Prisma.OTPUncheckedCreateNestedOneWithoutUserInput;
     googleAccount?: Prisma.GoogleAccountUncheckedCreateNestedOneWithoutUserInput;
+    webscoket?: Prisma.WebsocketUncheckedCreateNestedManyWithoutUserInput;
 };
 export type UserCreateOrConnectWithoutReset_tokenInput = {
     where: Prisma.UserWhereUniqueInput;
@@ -607,6 +640,7 @@ export type UserUpdateWithoutReset_tokenInput = {
     refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput;
     opt?: Prisma.OTPUpdateOneWithoutUserNestedInput;
     googleAccount?: Prisma.GoogleAccountUpdateOneWithoutUserNestedInput;
+    webscoket?: Prisma.WebsocketUpdateManyWithoutUserNestedInput;
 };
 export type UserUncheckedUpdateWithoutReset_tokenInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
@@ -618,15 +652,77 @@ export type UserUncheckedUpdateWithoutReset_tokenInput = {
     refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
     opt?: Prisma.OTPUncheckedUpdateOneWithoutUserNestedInput;
     googleAccount?: Prisma.GoogleAccountUncheckedUpdateOneWithoutUserNestedInput;
+    webscoket?: Prisma.WebsocketUncheckedUpdateManyWithoutUserNestedInput;
+};
+export type UserCreateWithoutWebscoketInput = {
+    email: string;
+    username: string;
+    password?: string | null;
+    color: string;
+    created_at?: Date | string;
+    refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput;
+    opt?: Prisma.OTPCreateNestedOneWithoutUserInput;
+    reset_token?: Prisma.Reset_tokenCreateNestedOneWithoutUserInput;
+    googleAccount?: Prisma.GoogleAccountCreateNestedOneWithoutUserInput;
+};
+export type UserUncheckedCreateWithoutWebscoketInput = {
+    id?: number;
+    email: string;
+    username: string;
+    password?: string | null;
+    color: string;
+    created_at?: Date | string;
+    refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput;
+    opt?: Prisma.OTPUncheckedCreateNestedOneWithoutUserInput;
+    reset_token?: Prisma.Reset_tokenUncheckedCreateNestedOneWithoutUserInput;
+    googleAccount?: Prisma.GoogleAccountUncheckedCreateNestedOneWithoutUserInput;
+};
+export type UserCreateOrConnectWithoutWebscoketInput = {
+    where: Prisma.UserWhereUniqueInput;
+    create: Prisma.XOR<Prisma.UserCreateWithoutWebscoketInput, Prisma.UserUncheckedCreateWithoutWebscoketInput>;
+};
+export type UserUpsertWithoutWebscoketInput = {
+    update: Prisma.XOR<Prisma.UserUpdateWithoutWebscoketInput, Prisma.UserUncheckedUpdateWithoutWebscoketInput>;
+    create: Prisma.XOR<Prisma.UserCreateWithoutWebscoketInput, Prisma.UserUncheckedCreateWithoutWebscoketInput>;
+    where?: Prisma.UserWhereInput;
+};
+export type UserUpdateToOneWithWhereWithoutWebscoketInput = {
+    where?: Prisma.UserWhereInput;
+    data: Prisma.XOR<Prisma.UserUpdateWithoutWebscoketInput, Prisma.UserUncheckedUpdateWithoutWebscoketInput>;
+};
+export type UserUpdateWithoutWebscoketInput = {
+    email?: Prisma.StringFieldUpdateOperationsInput | string;
+    username?: Prisma.StringFieldUpdateOperationsInput | string;
+    password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    color?: Prisma.StringFieldUpdateOperationsInput | string;
+    created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput;
+    opt?: Prisma.OTPUpdateOneWithoutUserNestedInput;
+    reset_token?: Prisma.Reset_tokenUpdateOneWithoutUserNestedInput;
+    googleAccount?: Prisma.GoogleAccountUpdateOneWithoutUserNestedInput;
+};
+export type UserUncheckedUpdateWithoutWebscoketInput = {
+    id?: Prisma.IntFieldUpdateOperationsInput | number;
+    email?: Prisma.StringFieldUpdateOperationsInput | string;
+    username?: Prisma.StringFieldUpdateOperationsInput | string;
+    password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    color?: Prisma.StringFieldUpdateOperationsInput | string;
+    created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput;
+    opt?: Prisma.OTPUncheckedUpdateOneWithoutUserNestedInput;
+    reset_token?: Prisma.Reset_tokenUncheckedUpdateOneWithoutUserNestedInput;
+    googleAccount?: Prisma.GoogleAccountUncheckedUpdateOneWithoutUserNestedInput;
 };
 /**
  * Count Type UserCountOutputType
  */
 export type UserCountOutputType = {
     refreshTokens: number;
+    webscoket: number;
 };
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     refreshTokens?: boolean | UserCountOutputTypeCountRefreshTokensArgs;
+    webscoket?: boolean | UserCountOutputTypeCountWebscoketArgs;
 };
 /**
  * UserCountOutputType without action
@@ -643,6 +739,12 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
 export type UserCountOutputTypeCountRefreshTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     where?: Prisma.RefreshTokenWhereInput;
 };
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWebscoketArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    where?: Prisma.WebsocketWhereInput;
+};
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
     email?: boolean;
@@ -654,6 +756,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
     opt?: boolean | Prisma.User$optArgs<ExtArgs>;
     reset_token?: boolean | Prisma.User$reset_tokenArgs<ExtArgs>;
     googleAccount?: boolean | Prisma.User$googleAccountArgs<ExtArgs>;
+    webscoket?: boolean | Prisma.User$webscoketArgs<ExtArgs>;
     _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["user"]>;
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -686,6 +789,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     opt?: boolean | Prisma.User$optArgs<ExtArgs>;
     reset_token?: boolean | Prisma.User$reset_tokenArgs<ExtArgs>;
     googleAccount?: boolean | Prisma.User$googleAccountArgs<ExtArgs>;
+    webscoket?: boolean | Prisma.User$webscoketArgs<ExtArgs>;
     _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {};
@@ -697,6 +801,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
         opt: Prisma.$OTPPayload<ExtArgs> | null;
         reset_token: Prisma.$Reset_tokenPayload<ExtArgs> | null;
         googleAccount: Prisma.$GoogleAccountPayload<ExtArgs> | null;
+        webscoket: Prisma.$WebsocketPayload<ExtArgs>[];
     };
     scalars: runtime.Types.Extensions.GetPayloadResult<{
         id: number;
@@ -1038,6 +1143,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
     opt<T extends Prisma.User$optArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$optArgs<ExtArgs>>): Prisma.Prisma__OTPClient<runtime.Types.Result.GetResult<Prisma.$OTPPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
     reset_token<T extends Prisma.User$reset_tokenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reset_tokenArgs<ExtArgs>>): Prisma.Prisma__Reset_tokenClient<runtime.Types.Result.GetResult<Prisma.$Reset_tokenPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
     googleAccount<T extends Prisma.User$googleAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$googleAccountArgs<ExtArgs>>): Prisma.Prisma__GoogleAccountClient<runtime.Types.Result.GetResult<Prisma.$GoogleAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
+    webscoket<T extends Prisma.User$webscoketArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$webscoketArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WebsocketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1520,6 +1626,29 @@ export type User$googleAccountArgs<ExtArgs extends runtime.Types.Extensions.Inte
      */
     include?: Prisma.GoogleAccountInclude<ExtArgs> | null;
     where?: Prisma.GoogleAccountWhereInput;
+};
+/**
+ * User.webscoket
+ */
+export type User$webscoketArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Websocket
+     */
+    select?: Prisma.WebsocketSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the Websocket
+     */
+    omit?: Prisma.WebsocketOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.WebsocketInclude<ExtArgs> | null;
+    where?: Prisma.WebsocketWhereInput;
+    orderBy?: Prisma.WebsocketOrderByWithRelationInput | Prisma.WebsocketOrderByWithRelationInput[];
+    cursor?: Prisma.WebsocketWhereUniqueInput;
+    take?: number;
+    skip?: number;
+    distinct?: Prisma.WebsocketScalarFieldEnum | Prisma.WebsocketScalarFieldEnum[];
 };
 /**
  * User without action
