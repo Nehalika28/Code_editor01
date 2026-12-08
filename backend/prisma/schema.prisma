@@ -23,8 +23,8 @@ model User {
   opt           OTP?
   reset_token   Reset_token?
   googleAccount GoogleAccount?
+  websockets Websocket[]
 }
-
 
 model GoogleAccount {
   id        Int      @id @default(autoincrement())
@@ -60,4 +60,15 @@ model Reset_token {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   expiresAt DateTime
   createdAt DateTime @default(now())
+}
+
+model Websocket {
+  id       Int    @id @default(autoincrement())
+  userId   Int
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  username String @db.VarChar(255)
+  roomid   String @db.VarChar(255)
+
+  @@unique([userId, roomid])
+  @@index([roomid])
 }

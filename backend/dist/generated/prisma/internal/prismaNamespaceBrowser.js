@@ -43,7 +43,8 @@ export const ModelName = {
     GoogleAccount: 'GoogleAccount',
     RefreshToken: 'RefreshToken',
     OTP: 'OTP',
-    Reset_token: 'Reset_token'
+    Reset_token: 'Reset_token',
+    Websocket: 'Websocket'
 };
 /*
  * Enums
@@ -89,6 +90,12 @@ export const Reset_tokenScalarFieldEnum = {
     userId: 'userId',
     expiresAt: 'expiresAt',
     createdAt: 'createdAt'
+};
+export const WebsocketScalarFieldEnum = {
+    id: 'id',
+    userId: 'userId',
+    username: 'username',
+    roomid: 'roomid'
 };
 export const SortOrder = {
     asc: 'asc',

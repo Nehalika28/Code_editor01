@@ -31,6 +31,7 @@ export declare const ModelName: {
     readonly RefreshToken: 'RefreshToken';
     readonly OTP: 'OTP';
     readonly Reset_token: 'Reset_token';
+    readonly Websocket: 'Websocket';
 };
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
 export declare const TransactionIsolationLevel: {
@@ -81,6 +82,13 @@ export declare const Reset_tokenScalarFieldEnum: {
     readonly createdAt: 'createdAt';
 };
 export type Reset_tokenScalarFieldEnum = (typeof Reset_tokenScalarFieldEnum)[keyof typeof Reset_tokenScalarFieldEnum];
+export declare const WebsocketScalarFieldEnum: {
+    readonly id: 'id';
+    readonly userId: 'userId';
+    readonly username: 'username';
+    readonly roomid: 'roomid';
+};
+export type WebsocketScalarFieldEnum = (typeof WebsocketScalarFieldEnum)[keyof typeof WebsocketScalarFieldEnum];
 export declare const SortOrder: {
     readonly asc: 'asc';
     readonly desc: 'desc';
