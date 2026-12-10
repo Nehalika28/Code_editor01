@@ -25,6 +25,9 @@ interface AuthenticatedUser {
 // Store currently connected sockets
 let AllSockets: User[] = [];
 
+// Store the latest code for each room (in memory)
+const roomCodes = new Map<string, string>();
+
 // Store authenticated users against their sockets
 const authenticatedSockets = new WeakMap<WebSocket, AuthenticatedUser>();
 
@@ -248,11 +251,20 @@ wss.on("connection", (socket) => {
                     username,
                     roomid: cleanRoomid
                 });
+                // Send existing room code to the newly joined user
+                if (!roomCodes.has(cleanRoomid)) {
+                    roomCodes.set(cleanRoomid, "");
+                }
 
                 sendMessage(socket, {
                     type: "join-success",
                     roomid: cleanRoomid,
                     username: username
+                });
+
+                sendMessage(socket, {
+                    type: "code-sync",
+                    code: roomCodes.get(cleanRoomid) ?? ""
                 });
 
                 console.log(
@@ -321,6 +333,82 @@ wss.on("connection", (socket) => {
                 });
 
                 console.log("Users found:", users);
+            }
+            // --------------------------------
+            // 4. CODE CHANGE
+            // --------------------------------
+
+            else if (message.type === "code-change") {
+
+                const { roomid, code } = message;
+
+                if (
+                    typeof roomid !== "string" ||
+                    typeof code !== "string"
+                ) {
+                    return;
+                }
+
+                const cleanRoomid = roomid.trim();
+
+                // Check that sender belongs to this room
+                const isMember = AllSockets.some(
+                    user =>
+                        user.socket === socket &&
+                        user.roomid === cleanRoomid
+                );
+
+                if (!isMember) {
+                    sendMessage(socket, {
+                        type: "error",
+                        message: "You are not a member of this room"
+                    });
+                    return;
+                }
+
+                // Store the latest code
+                roomCodes.set(cleanRoomid, code);
+
+                // Broadcast to other users in the same room
+                AllSockets.forEach(user => {
+
+                    if (
+                        user.roomid === cleanRoomid &&
+                        user.socket !== socket &&
+                        user.socket.readyState === WebSocket.OPEN
+                    ) {
+                        sendMessage(user.socket, {
+                            type: "code-change",
+                            code: code
+                        });
+                    }
+
+                });
+            }
+            // --------------------------------
+            // GET CURRENT ROOM CODE
+            // --------------------------------
+
+            else if (message.type === "get-code") {
+
+                const roomid = message.roomid;
+
+                if (typeof roomid !== "string") return;
+
+                const cleanRoomid = roomid.trim();
+
+                const isMember = AllSockets.some(
+                    user =>
+                        user.socket === socket &&
+                        user.roomid === cleanRoomid
+                );
+
+                if (!isMember) return;
+
+                sendMessage(socket, {
+                    type: "code-sync",
+                    code: roomCodes.get(cleanRoomid) ?? ""
+                });
             }
 
         } catch (error) {
